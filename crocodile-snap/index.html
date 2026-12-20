@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081e19"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Crocodile Snap</title><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<main>
+<header><div class="brand"><h1>Crocodile <em>Snap!</em></h1></div><button id="sound" type="button" aria-pressed="true" aria-label="เปิดหรือปิดเสียง">เสียง: เปิด</button></header>
+<div class="status"><span id="round">รอบ 1</span><span id="remaining">เหลือ 20 ซี่</span><span id="offline" hidden>Offline ready</span></div>
+<section class="stage" aria-label="จระเข้ 20 ซี่">
+  <div class="jaw upper"><div class="head"></div><div id="upper"></div></div>
+  <div class="jaw lower"><div class="head"></div><div id="lower"></div></div>
+  <div class="message" id="message" aria-live="polite"><strong>พร้อมงับ!</strong><span>ผลัดกันกดฟันคนละ 1 ซี่</span></div>
+  <div class="snap-overlay" id="snap" hidden><strong>SNAP!</strong><span>งับแล้ว!</span></div>
+</section>
+<footer><div id="hint">เลือกฟันซี่ไหนก็ได้</div><button id="reset" type="button">เริ่มรอบใหม่</button></footer>
+<div id="audio-status" role="status"></div>
+</main>
+<script src="game.js"></script>
+</body></html>
