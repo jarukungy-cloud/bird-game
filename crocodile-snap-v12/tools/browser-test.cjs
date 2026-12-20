@@ -16,20 +16,20 @@ try {
  await p.goto(url);await p.locator('.tooth').last().waitFor();assert.equal(await p.locator('.tooth').count(),20);
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  if(dev==='iPad (gen 7)')await p.screenshot({path:'/tmp/croc-v12-ipad.png'});
- await p.waitForFunction(()=>Object.keys(buffers).length===3);
+ await p.locator("#start-sound").click();await p.waitForFunction(()=>music.currentTime>0&&!music.paused);
  const first=p.locator('.tooth').first();const box=await first.boundingBox();
  if(dev){const cdp=await ctx.newCDPSession(p);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});assert.equal(await p.locator('.tooth.pressed').count(),1);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})}
  else{await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();assert.equal(await p.locator('.tooth.pressed').count(),1);await p.mouse.up()}
  assert.equal(await p.locator('.tooth.pressed').count(),1);
- await p.waitForFunction(()=>context.state==='running'&&window.played.some(v=>v.loop)&&window.played.some(v=>!v.loop));
+ await p.waitForFunction(()=>tracks.click.currentTime>0||window.played.some(v=>!v.loop));
  for(let i=1;i<19;i++){await p.locator('.tooth').nth(i).click();assert.equal(await p.locator('.tooth.pressed').count(),i+1)}
- assert.match(await p.locator('#remaining').textContent(),/1 ซี่/);assert.ok(await p.evaluate(()=>musicVoice.playbackRate.value>1.5));
- await p.locator('.tooth').last().click();assert.equal(await p.locator('.stage.snapped').count(),1);assert.equal(await p.locator('.tooth:disabled').count(),20);
- await p.waitForFunction(()=>window.played.some(v=>!v.loop&&v.duration>.6));
+ assert.match(await p.locator('#remaining').textContent(),/1 ซี่/);assert.ok(await p.evaluate(()=>music.playbackRate>1.5));
+ await p.locator('.tooth').last().click();assert.equal(await p.locator('.stage.snapped').count(),1);assert.equal(await p.locator('.tooth[aria-disabled=true]').count(),20);
+ await p.waitForFunction(()=>tracks.snap.currentTime>0||window.played.some(v=>!v.loop&&v.duration>.6));
  if(dev==='iPad (gen 7)'){await p.waitForTimeout(400);await p.screenshot({path:'/tmp/croc-v12-snap.png'});}
- await p.locator('#reset').click();assert.equal(await p.locator('.tooth:not(:disabled)').count(),20);
- await p.locator('#sound').click();assert.ok(await p.evaluate(()=>window.media.every(a=>a.paused)&&musicVoice===null));
- await p.locator('#offline').waitFor();await ctx.setOffline(true);await p.reload();await p.locator('.tooth').first().click();assert.equal(await p.locator('.tooth.pressed').count(),1);
+ await p.locator('#reset').click();assert.equal(await p.locator('.tooth:not([aria-disabled=true])').count(),20);
+ await p.locator('#sound').click();assert.ok(await p.evaluate(()=>Object.values(tracks).every(a=>a.paused)));
+ await p.locator('#offline').waitFor();await ctx.setOffline(true);await p.reload();await p.locator('#start-sound').click();await p.waitForFunction(()=>music.currentTime>0&&!music.paused);await p.locator('.tooth').first().click();assert.equal(await p.locator('.tooth.pressed').count(),1);
  assert.deepEqual(errors,[]);console.log('PASS',dev||'Desktop','20 teeth, audio, snap, reset, offline');await ctx.close();
  }
 }finally{await browser.close();server.close()}
